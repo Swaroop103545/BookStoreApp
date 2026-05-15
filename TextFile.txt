@@ -1,0 +1,30 @@
+Packages Installed
+
+# Security & Storage
+npm install react-native-keychain react-native-permissions
+
+# Biometrics
+npm install react-native-biometrics
+
+# OAuth 2.0 & Network
+npm install react-native-app-auth axios
+
+# Navigation
+npm install @react-navigation/native @react-navigation/stack react-native-screens react-native-safe-area-context
+
+iOS & Android Native Setup (Crucial)
+Since this is CLI (not Managed Expo), you must manually give the app permission to use FaceID and Secure Storage.
+
+For iOS (Info.plist):
+Add this inside the <dict> tag of your ios/BookstoreApp/Info.plist:
+
+XML
+<key>NSFaceIDUsageDescription</key>
+<string>$(PRODUCT_NAME) requires FaceID for secure authentication.</string>
+Then run: cd ios && pod install && cd ..
+
+For Android (AndroidManifest.xml):
+Add this permission to android/app/src/main/AndroidManifest.xml:
+
+XML
+<uses-permission android:name="android.permission.USE_BIOMETRIC" />
